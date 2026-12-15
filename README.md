@@ -48,12 +48,10 @@ go build -o rndg .
 ./rndg
 ```
 
-> **Poznámka k portu 80:** Bindování na port `< 1024` může na Linuxu vyžadovat oprávnění `root` nebo nastavení capability `cap_net_bind_service` (případně změnu `listenAddr` v kódu na vyšší port, např. `:8080`).
-
 ## Příklad požadavku
 
 ```bash
-curl -s "http://localhost:80/s598519651x211r5" | head -c 128
+curl -s "http://localhost:8080/s598519651x211r5" | head -c 128
 echo
 ```
 
@@ -63,4 +61,4 @@ echo
 - `400 Bad Request` – neplatný formát cesty, offset mimo rozsah, chybný parametr operace nebo překročený limit operací
 - `404 Not Found` – prázdná cesta nebo `/favicon.ico`
 - `405 Method Not Allowed` – jiná HTTP metoda než `GET` a `HEAD`
-- `500 Internal ServerError` – chyba při čtení ze zdrojového souborumxdpeep@ ~/DL ()
+- `500 Internal Server Error` – chyba při čtení ze zdrojového souboru
