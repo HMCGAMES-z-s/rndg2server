@@ -37,7 +37,7 @@ func main() {
 	}
 	fileSize := info.Size()
 	if fileSize < chunkSize {
-		log.Fatalf("Soubor %s je menší než 10 MB", inputFile)
+		log.Fatalf("File %s is smaller than 10 MB!", inputFile)
 	}
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -89,13 +89,13 @@ func main() {
 		}
 	})
 
-	log.Printf("listening at http://localhost%s (zdroj: %s, %d B)", listenAddr, inputFile, fileSize)
+	log.Printf("listening at http://localhost%s (source file: %s, %d B)", listenAddr, inputFile, fileSize)
 	log.Fatal(http.ListenAndServe(listenAddr, nil))
 }
 
 func parseSpec(spec string, fileSize int64) (int64, []operation, error) {
 	if len(spec) < 2 || spec[0] != 's' {
-		return 0, nil, errors.New("cesta musí začínat 's<offset>'")
+		return 0, nil, errors.New("must start with: 's<offset>'")
 	}
 
 	pos := 1
@@ -103,18 +103,18 @@ func parseSpec(spec string, fileSize int64) (int64, []operation, error) {
 		pos++
 	}
 	if pos == 1 {
-		return 0, nil, errors.New("chybí hodnota offsetu za 's'")
+		return 0, nil, errors.New("missing seek offset after 's'")
 	}
 
 	offset, err := strconv.ParseInt(spec[1:pos], 10, 64)
 	if err != nil || offset < 0 || offset > fileSize-chunkSize {
-		return 0, nil, fmt.Errorf("offset mimo povolený rozsah 0..%d", fileSize-chunkSize)
+		return 0, nil, fmt.Errorf("ERROR: offset 's' out of bounds: 0..%d", fileSize-chunkSize)
 	}
 
 	var ops []operation
 	for pos < len(spec) {
 		if len(ops) >= maxOps {
-			return 0, nil, fmt.Errorf("překročen maximální počet operací (%d)", maxOps)
+			return 0, nil, fmt.Errorf("ERROR: operations out of bounds: %d", maxOps)
 		}
 
 		kind := spec[pos]
@@ -130,22 +130,22 @@ func parseSpec(spec string, fileSize int64) (int64, []operation, error) {
 				pos++
 			}
 			if start == pos {
-				return 0, nil, fmt.Errorf("chybí parametr pro operaci '%c'", kind)
+				return 0, nil, fmt.Errorf("ERROR: missing parameter: '%c'", kind)
 			}
 			val, err := strconv.Atoi(spec[start:pos])
 			if err != nil {
-				return 0, nil, fmt.Errorf("neplatný parametr pro '%c'", kind)
+				return 0, nil, fmt.Errorf("ERROR: invalid parameter: '%c'", kind)
 			}
 			if kind == 'r' && (val < 1 || val > 7) {
-				return 0, nil, errors.New("rotace 'r' musí být v rozsahu 1..7")
+				return 0, nil, errors.New("ERROR: rotation 'r' range must be within: 1..7")
 			}
 			if kind == 'x' && (val < 1 || val > 255) {
-				return 0, nil, errors.New("XOR 'x' musí být v rozsahu 1..255")
+				return 0, nil, errors.New("ERROR: XOR 'x' range must be within: 1..255")
 			}
 			ops = append(ops, operation{kind: kind, val: byte(val)})
 
 		default:
-			return 0, nil, fmt.Errorf("neznámá operace '%c'", kind)
+			return 0, nil, fmt.Errorf("ERROR: unknown operation: '%c'", kind)
 		}
 	}
 

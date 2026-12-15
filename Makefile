@@ -9,7 +9,7 @@ all: help
 help:
 	@echo "\nUsage: make [build | run]"
 
-build:
+build: clean
 	@echo "Building $(BINARY)..."
 	@go mod vendor
 	@go mod download
@@ -17,10 +17,10 @@ build:
 	@go mod tidy
 	@go build -ldflags="-s -w" -o $(BINARY) .
 
-run: build
+run: clean build
 	@echo "Running $(BINARY)..."
 	@./$(BINARY)
 
-clean: build
+clean:
 	@echo "Cleaning..."
 	@rm -f $(BINARY)
