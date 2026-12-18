@@ -7,10 +7,10 @@ Jednoduchý HTTP server v Go, který čte bloky dat ze zdroje šumu `2G`, apliku
 Server otevře zdrojový soubor `2G` a při každém požadavku:
 
 1. Zparsuje cestu ve formátu `/s<offset>[operace...]`.
-2. Ověří, že `offset` spadá do povoleného rozsahu tak, aby šlo načíst celý blok (`chunkSize`, ve výchozím nastavení `10 MiB`).
+2. Ověří, že `offset` spadá do povoleného rozsahu tak, aby šlo načíst celý blok (`chunkSize`, ve výchozím nastavení `1 MiB`).
 3. Přečte data z `2G` pomocí `f.ReadAt` (bezpečné pro souběžné požadavky).
 4. Provede zadané transformace v pořadí zleva doprava.
-5. Zakóduje výsledek do hexadecimální podoby (`2 MB` textu pro `1 MB` blok) a odešle ho s hlavičkou `Cache-Control: public, max-age=31536000, immutable`.
+5. Zakóduje výsledek do hexadecimální podoby (`2 MB` textu pro `1 MB` blok) a odešle ho s hlavičkou `Cache-Control: public, max-age=864000, immutable`.
 
 ## Formát URL
 
