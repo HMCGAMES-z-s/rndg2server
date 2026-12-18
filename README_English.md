@@ -4,13 +4,15 @@ A simple HTTP server written in Go that reads data blocks from a noise source (`
 
 ## How It Works
 
-The server opens the source file `2G`, and for each request, it:
+The server opens the source file `2G`, and for each request:
 
 1. Parses the path, which follows the format `/s<offset>[operations...]`.
 2. Verifies that the `offset` falls within a valid range, ensuring that a full block (`chunkSize`, defaulting to `10 MiB`) can be read.
 3. Reads data from `2G` using `f.ReadAt` (safe for concurrent requests).
 4. Performs the specified transformations in order, from left to right.
-5. Encodes the result into a hexadecimal format (`2 MB` of text for a `1 MB` block) and sends it with the header `Cache-Control: public, max-age=31536000, immutable`. ## URL Format
+5. Encodes the result into a hexadecimal format (`2 MB` of text for a `1 MB` block) and sends it with the header `Cache-Control: public, max-age=31536000, immutable`.
+
+## URL Format
 
 The path must begin with the prefix `s` followed by a non-negative integer (the offset in bytes):
 
