@@ -81,8 +81,8 @@ func main() {
 		hex.Encode(hexBuf, buf)
 
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600, immutable")
 		w.Header().Set("Content-Length", strconv.Itoa(len(hexBuf)))
-		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 
 		if r.Method == http.MethodGet {
 			_, _ = w.Write(hexBuf)

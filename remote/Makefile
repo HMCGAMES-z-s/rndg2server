@@ -55,6 +55,7 @@ status:
 	@ls -lh 2G
 	@$(COMPOSE) ps
 	@curl -sfI http://127.0.0.1:$(RNDG_PORT)/s0 | head -n 5
+	@printf "\n\n"
 	@tail -n 10 /var/log/apache2/rndg.hmcgames.com.access.log
 
 apache-test:
