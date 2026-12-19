@@ -15,21 +15,40 @@ COMPOSE    := docker compose
 APACHE_SRC := rndg.hmcgames.com.conf
 APACHE_DST := /etc/apache2/sites-available/rndg.hmcgames.com.conf
 
+# color definitions
+ifeq ($(NO_COLOR),1)
+	B :=
+	L :=
+	R :=
+	GREEN :=
+	RED :=
+	YELLOW :=
+	BLUE :=
+else
+	B := $(shell tput bold)
+	L := $(shell tput dim)
+	R := $(shell tput sgr0)
+	GREEN := $(shell tput setaf 2)
+	RED := $(shell tput setaf 1)
+	YELLOW := $(shell tput setaf 3)
+	BLUE := $(shell tput setaf 4)
+endif
+
 .PHONY: help start stop restart install rebuild ps logs status apache-install apache-test perms
 
 help:
-	@printf "RNDG Remote Control\n\nTargets:\n"
-	@printf "  start          Start containers\n"
-	@printf "  stop           Stop containers\n"
-	@printf "  restart        Restart containers\n"
-	@printf "  install        Apply perms, install Apache vhost and rebuild\n"
-	@printf "  rebuild        Apply perms and rebuild containers only\n"
-	@printf "  ps             Show container status\n"
-	@printf "  logs           Follow container logs\n"
-	@printf "  status         Check 2G file, port, smoke test and recent log\n"
-	@printf "  apache-install Copy vhost config and reload Apache\n"
-	@printf "  apache-test    Validate Apache config\n"
-	@printf "  perms          Normalize ownership and permissions\n"
+	@printf "${B}${GREEN}RNDG Cosmic Entropy Server${R}\n\n"
+	@printf "\t ${B}start${R}          start container\n"
+	@printf "\t ${B}stop${R}           stop container\n"
+	@printf "\t ${B}restart${R}        restart containers\n"
+	@printf "\t ${B}install${R}        apply perms, install Apache vhost and rebuild everything\n"
+	@printf "\t ${B}rebuild${R}        apply perms and rebuild containers only\n"
+	@printf "\t ${B}ps${R}             show container status\n"
+	@printf "\t ${B}logs${R}           follow the logs\n"
+	@printf "\t ${B}status${R}         check 2G file, port, smoke test and recent log\n"
+	@printf "\t ${B}apache-install${R} copy vhost config and reload Apache\n"
+	@printf "\t ${B}apache-test${R}    validate Apache config\n"
+	@printf "\t ${B}perms${R}          normalize files ownership and permissions\n"
 
 start:
 	$(COMPOSE) up -d

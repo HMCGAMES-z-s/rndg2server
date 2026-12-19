@@ -6,12 +6,39 @@ export USER HOST DEST RNDG_PORT
 
 BINARY := rndgd
 
-.PHONY: all build test coverage run clean help deploy
+# color definitions
+ifeq ($(NO_COLOR),1)
+	B :=
+	L :=
+	R :=
+	GREEN :=
+	RED :=
+	YELLOW :=
+	BLUE :=
+else
+	B := $(shell tput bold)
+	L := $(shell tput dim)
+	R := $(shell tput sgr0)
+	GREEN := $(shell tput setaf 2)
+	RED := $(shell tput setaf 1)
+	YELLOW := $(shell tput setaf 3)
+	BLUE := $(shell tput setaf 4)
+endif
+
+.PHONY: all build test buildtest coverage run clean help deploy
 
 all: help
 
 help:
-	@printf "RNDG Server\n\nUsage:\n\tmake [clean | build | test | coverage | run | deploy]\n"
+	@printf "${B}${GREEN}RNDG Server Dev Console${R}\n\n"
+	@printf "  ${B}%-12s${R} %s\n" "help"     "show this help"
+	@printf "  ${B}%-12s${R} %s\n" "build"    "clean, tidy deps, copy to src/ and build $(BINARY)"
+	@printf "  ${B}%-12s${R} %s\n" "test"     "run verbose Go test suite"
+	@printf "  ${B}%-12s${R} %s\n" "buildtest" "build binary and run tests"
+	@printf "  ${B}%-12s${R} %s\n" "coverage" "run race-enabled tests and print coverage"
+	@printf "  ${B}%-12s${R} %s\n" "run"      "build and run $(BINARY) locally"
+	@printf "  ${B}%-12s${R} %s\n" "clean"    "remove built binary and coverage artifacts"
+	@printf "  ${B}%-12s${R} %s\n" "deploy"   "build and rsync files to $(USER)@$(HOST):$(DEST)"
 
 build: clean
 	@echo "Building $(BINARY) ..."
@@ -30,6 +57,8 @@ clean:
 test:
 	@echo "Running tests ..."
 	@go test -v ./...
+
+buildtest: build test
 
 coverage:
 	@echo "Running coverage tests ..."
