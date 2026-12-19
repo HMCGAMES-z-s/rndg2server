@@ -27,13 +27,13 @@ type operation struct {
 func main() {
 	f, err := os.Open(inputFile)
 	if err != nil {
-		log.Fatalf("Nelze otevřít soubor %s: %v", inputFile, err)
+		log.Fatalf("Cannot open file %s: %v", inputFile, err)
 	}
 	defer f.Close()
 
 	info, err := f.Stat()
 	if err != nil {
-		log.Fatalf("Nelze zjistit velikost %s: %v", inputFile, err)
+		log.Fatalf("Cannot read file size %s: %v", inputFile, err)
 	}
 	fileSize := info.Size()
 	if fileSize < chunkSize {
@@ -47,7 +47,7 @@ func main() {
 		}
 
 		spec := strings.TrimPrefix(r.URL.Path, "/")
-		if spec == "" || spec == "favicon.ico" {
+		if spec == "" {
 			http.NotFound(w, r)
 			return
 		}
