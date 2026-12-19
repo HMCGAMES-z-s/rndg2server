@@ -1,4 +1,4 @@
-# RNDG Server
+# RNDG Cosmic Entropy Server
 
 Jednoduchý HTTP server v Go, který čte bloky dat ze zdroje šumu `2G`, aplikuje na ně deterministickou posloupnost operací zadanou v URL cestě a vrací výsledek jako hexadecimální text (`text/plain`).
 

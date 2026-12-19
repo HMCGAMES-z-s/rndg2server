@@ -1,4 +1,4 @@
-# RNDG Server
+# RNDG Cosmic Entropy Server
 
 A simple HTTP server written in Go that reads data blocks from a noise source (`2G`), applies a deterministic sequence of operations—specified in the URL path—to them, and returns the result as hexadecimal text (`text/plain`).
 
