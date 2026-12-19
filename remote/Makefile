@@ -25,30 +25,33 @@ ifeq ($(NO_COLOR),1)
 	YELLOW :=
 	BLUE :=
 else
-	B := $(shell tput bold)
-	L := $(shell tput dim)
-	R := $(shell tput sgr0)
-	GREEN := $(shell tput setaf 2)
-	RED := $(shell tput setaf 1)
-	YELLOW := $(shell tput setaf 3)
-	BLUE := $(shell tput setaf 4)
+	B := $(shell tput bold 2>/dev/null || true)
+	L := $(shell tput dim 2>/dev/null || true)
+	R := $(shell tput sgr0 2>/dev/null || true)
+	GREEN := $(shell tput setaf 2 2>/dev/null || true)
+	RED := $(shell tput setaf 1 2>/dev/null || true)
+	YELLOW := $(shell tput setaf 3 2>/dev/null || true)
+	BLUE := $(shell tput setaf 4 2>/dev/null || true)
 endif
 
-.PHONY: help start stop restart install rebuild ps logs status apache-install apache-test perms
+.PHONY: all help start stop restart install rebuild ps logs status apache-install apache-test perms
+
+all: help
 
 help:
 	@printf "${B}${GREEN}RNDG Cosmic Entropy Server${R}\n\n"
-	@printf "\t ${B}start${R}          start container\n"
-	@printf "\t ${B}stop${R}           stop container\n"
-	@printf "\t ${B}restart${R}        restart containers\n"
-	@printf "\t ${B}install${R}        apply perms, install Apache vhost and rebuild everything\n"
-	@printf "\t ${B}rebuild${R}        apply perms and rebuild containers only\n"
-	@printf "\t ${B}ps${R}             show container status\n"
-	@printf "\t ${B}logs${R}           follow the logs\n"
-	@printf "\t ${B}status${R}         check 2G file, port, smoke test and recent log\n"
-	@printf "\t ${B}apache-install${R} copy vhost config and reload Apache\n"
-	@printf "\t ${B}apache-test${R}    validate Apache config\n"
-	@printf "\t ${B}perms${R}          normalize files ownership and permissions\n"
+	@printf "  ${B}%-16s${R} %s\n" "help"           "show this help"
+	@printf "  ${B}%-16s${R} %s\n" "start"          "start container"
+	@printf "  ${B}%-16s${R} %s\n" "stop"           "stop container"
+	@printf "  ${B}%-16s${R} %s\n" "restart"        "restart containers"
+	@printf "  ${B}%-16s${R} %s\n" "install"        "apply perms, install Apache vhost and rebuild everything"
+	@printf "  ${B}%-16s${R} %s\n" "rebuild"        "apply perms and rebuild containers only"
+	@printf "  ${B}%-16s${R} %s\n" "ps"             "show container status"
+	@printf "  ${B}%-16s${R} %s\n" "logs"           "follow the logs"
+	@printf "  ${B}%-16s${R} %s\n" "status"         "check 2G file, port, smoke test and recent log"
+	@printf "  ${B}%-16s${R} %s\n" "apache-install" "copy vhost config and reload Apache"
+	@printf "  ${B}%-16s${R} %s\n" "apache-test"    "validate Apache config"
+	@printf "  ${B}%-16s${R} %s\n" "perms"          "normalize files ownership and permissions"
 
 start:
 	$(COMPOSE) up -d
